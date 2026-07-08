@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { services, type Service } from "@/data/services";
 import { groupImage, groupGradient } from "@/data/serviceImages";
+import { serviceImage } from "@/data/serviceCardImages";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
 export const Route = createFileRoute("/services/")({
@@ -168,62 +169,76 @@ function ServicesPage() {
                   key={s.slug}
                   to="/services/$slug"
                   params={{ slug: s.slug }}
-                  className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-background p-6 transition-all duration-500 hover:-translate-y-1 hover:border-foreground/30 hover:shadow-2xl"
+                  className="group relative flex flex-col overflow-hidden rounded-[1.75rem] border border-border bg-background transition-all duration-500 hover:-translate-y-1 hover:border-foreground/30 hover:shadow-2xl"
                   style={{ animationDelay: `${i * 40}ms` }}
                 >
-                  {/* Gradient wash */}
-                  <div
-                    aria-hidden
-                    className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-0 blur-2xl transition-opacity duration-500 group-hover:opacity-70"
-                    style={{ background: grad }}
-                  />
-
-                  <div className="mb-5 flex items-center justify-between">
+                  {/* Always-visible service image */}
+                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-cream">
+                    <img
+                      src={serviceImage[s.slug]}
+                      alt={s.title}
+                      loading="lazy"
+                      width={1024}
+                      height={640}
+                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.06]"
+                    />
+                    {/* Bottom fade for legibility */}
+                    <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-background/95 via-background/40 to-transparent" />
+                    {/* Category chip */}
+                    <span
+                      className="absolute left-4 top-4 flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-white shadow-md"
+                      style={{ background: grad }}
+                    >
+                      <Icon className="h-3 w-3" />
+                      {s.group}
+                    </span>
+                    {/* Floating icon badge (bottom-left, overlaps into body) */}
                     <div
-                      className="grid h-11 w-11 place-items-center rounded-2xl text-white shadow-md"
+                      className="absolute bottom-4 left-4 grid h-11 w-11 place-items-center rounded-2xl text-white shadow-lg ring-4 ring-background"
                       style={{ background: grad }}
                     >
                       <Icon className="h-5 w-5" />
                     </div>
-                    <span className="text-[10px] uppercase tracking-[0.22em] text-muted-foreground">
-                      {s.group}
-                    </span>
                   </div>
 
-                  <h3 className="font-display text-xl leading-tight">{s.title}</h3>
-                  <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
-                    {s.short}
-                  </p>
+                  <div className="flex flex-1 flex-col p-6 pt-5">
+                    <h3 className="font-display text-xl leading-tight">{s.title}</h3>
+                    <p className="mt-2 text-sm leading-relaxed text-muted-foreground">
+                      {s.short}
+                    </p>
 
-                  {/* Deliverables preview */}
-                  <ul className="mt-4 space-y-1.5">
-                    {s.deliverables.slice(0, 3).map((d) => (
-                      <li
-                        key={d}
-                        className="flex items-start gap-2 text-xs text-foreground/70"
-                      >
-                        <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
-                        <span>{d}</span>
-                      </li>
-                    ))}
-                  </ul>
+                    {/* Deliverables preview */}
+                    <ul className="mt-4 space-y-1.5">
+                      {s.deliverables.slice(0, 3).map((d) => (
+                        <li
+                          key={d}
+                          className="flex items-start gap-2 text-xs text-foreground/70"
+                        >
+                          <Check className="mt-0.5 h-3.5 w-3.5 shrink-0 text-primary" />
+                          <span>{d}</span>
+                        </li>
+                      ))}
+                    </ul>
 
-                  <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4">
-                    <span className="text-xs font-medium text-foreground/60 transition-colors group-hover:text-foreground">
-                      Explore service
-                    </span>
-                    <span
-                      className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-border text-foreground transition-all group-hover:border-transparent group-hover:text-white"
-                    >
+
+                    <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4">
+                      <span className="text-xs font-medium text-foreground/60 transition-colors group-hover:text-foreground">
+                        Explore service
+                      </span>
                       <span
-                        aria-hidden
-                        className="absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"
-                        style={{ background: grad }}
-                      />
-                      <ArrowUpRight className="relative h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
+                        className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-border text-foreground transition-all group-hover:border-transparent group-hover:text-white"
+                      >
+                        <span
+                          aria-hidden
+                          className="absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"
+                          style={{ background: grad }}
+                        />
+                        <ArrowUpRight className="relative h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
                   </div>
                 </Link>
+
               );
             })}
           </div>
