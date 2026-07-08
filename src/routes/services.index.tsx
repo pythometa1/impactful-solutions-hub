@@ -15,6 +15,7 @@ import {
 } from "lucide-react";
 import { services, type Service } from "@/data/services";
 import { groupImage, groupGradient } from "@/data/serviceImages";
+import { serviceImage } from "@/data/serviceCardImages";
 import { SectionHeading } from "@/components/site/SectionHeading";
 
 export const Route = createFileRoute("/services/")({
