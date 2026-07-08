@@ -13,6 +13,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SiteNav } from "../components/site/SiteNav";
 import { SiteFooter } from "../components/site/SiteFooter";
+import { MobileActionBar } from "../components/site/MobileActionBar";
 
 function NotFoundComponent() {
   return (
@@ -132,6 +133,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
+        <MobileActionBar />
       </div>
     </QueryClientProvider>
   );
