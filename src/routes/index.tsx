@@ -189,31 +189,55 @@ function Home() {
             </Link>
           </div>
           <div className="mt-12 grid gap-4 md:grid-cols-6">
-            {featured.map((s, i) => (
-              <Link
-                key={s.slug}
-                to="/services/$slug"
-                params={{ slug: s.slug }}
-                className={`group relative flex flex-col justify-between overflow-hidden rounded-3xl border border-border bg-background p-7 transition-all hover:-translate-y-1 hover:border-foreground/30 ${
-                  i === 0 ? "md:col-span-3" : i === 3 ? "md:col-span-3" : "md:col-span-2"
-                }`}
-              >
-                <div className="flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
-                  <span>{s.group}</span>
-                  <span className="grid h-8 w-8 place-items-center rounded-full border border-border text-foreground transition-all group-hover:bg-primary group-hover:text-primary-foreground group-hover:border-primary">
-                    <ArrowUpRight className="h-4 w-4" />
-                  </span>
-                </div>
-                <div className="mt-16">
-                  <h3 className="font-display text-3xl leading-tight md:text-4xl">
-                    {s.title}
-                  </h3>
-                  <p className="mt-3 max-w-sm text-sm text-muted-foreground">
-                    {s.short}
-                  </p>
-                </div>
-              </Link>
-            ))}
+            {featured.map((s, i) => {
+              const grad = groupGradient[s.group];
+              const img = groupImage[s.group];
+              const span = i === 0 ? "md:col-span-3" : i === 3 ? "md:col-span-3" : "md:col-span-2";
+              return (
+                <Link
+                  key={s.slug}
+                  to="/services/$slug"
+                  params={{ slug: s.slug }}
+                  className={`group relative flex min-h-[280px] flex-col justify-between overflow-hidden rounded-3xl border border-border bg-background p-7 transition-all hover:-translate-y-1 hover:shadow-2xl ${span}`}
+                >
+                  <img
+                    src={img}
+                    alt=""
+                    aria-hidden
+                    loading="lazy"
+                    className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-25"
+                  />
+                  <div
+                    className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-70 blur-2xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-90"
+                    style={{ background: grad }}
+                  />
+                  <div className="relative flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
+                    <span
+                      className="rounded-full px-2.5 py-1 text-white"
+                      style={{ background: grad }}
+                    >
+                      {s.group}
+                    </span>
+                    <span className="grid h-9 w-9 place-items-center rounded-full border border-border bg-background transition-all group-hover:border-transparent group-hover:text-white" style={{ background: "transparent" }}>
+                      <span
+                        aria-hidden
+                        className="absolute inset-0 rounded-full opacity-0 transition-opacity group-hover:opacity-100"
+                        style={{ background: grad }}
+                      />
+                      <ArrowUpRight className="relative h-4 w-4" />
+                    </span>
+                  </div>
+                  <div className="relative mt-16">
+                    <h3 className="font-display text-3xl leading-tight md:text-4xl">
+                      {s.title}
+                    </h3>
+                    <p className="mt-3 max-w-sm text-sm text-muted-foreground">
+                      {s.short}
+                    </p>
+                  </div>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>
