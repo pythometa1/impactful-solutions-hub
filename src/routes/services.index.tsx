@@ -221,23 +221,24 @@ function ServicesPage() {
                     </ul>
                   </div>
 
-
-                  <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4">
-                    <span className="text-xs font-medium text-foreground/60 transition-colors group-hover:text-foreground">
-                      Explore service
-                    </span>
-                    <span
-                      className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-border text-foreground transition-all group-hover:border-transparent group-hover:text-white"
-                    >
+                    <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4">
+                      <span className="text-xs font-medium text-foreground/60 transition-colors group-hover:text-foreground">
+                        Explore service
+                      </span>
                       <span
-                        aria-hidden
-                        className="absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"
-                        style={{ background: grad }}
-                      />
-                      <ArrowUpRight className="relative h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-                    </span>
+                        className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-border text-foreground transition-all group-hover:border-transparent group-hover:text-white"
+                      >
+                        <span
+                          aria-hidden
+                          className="absolute inset-0 opacity-0 transition-opacity group-hover:opacity-100"
+                          style={{ background: grad }}
+                        />
+                        <ArrowUpRight className="relative h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+                      </span>
+                    </div>
                   </div>
                 </Link>
+
               );
             })}
           </div>
