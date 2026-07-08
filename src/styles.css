@@ -171,3 +171,35 @@
   background: radial-gradient(60% 60% at 50% 50%, color-mix(in oklab, var(--color-primary) 35%, transparent), transparent 70%);
   filter: blur(60px);
 }
+
+@utility glow-violet {
+  background: radial-gradient(60% 60% at 50% 50%, color-mix(in oklab, var(--color-accent-violet) 40%, transparent), transparent 70%);
+  filter: blur(70px);
+}
+
+@utility blob {
+  border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%;
+  animation: blobMorph 14s ease-in-out infinite;
+}
+
+@keyframes blobMorph {
+  0%,100% { border-radius: 40% 60% 55% 45% / 50% 45% 55% 50%; transform: translate3d(0,0,0) rotate(0deg); }
+  33% { border-radius: 60% 40% 45% 55% / 45% 55% 45% 55%; transform: translate3d(20px,-10px,0) rotate(20deg); }
+  66% { border-radius: 55% 45% 60% 40% / 55% 50% 50% 45%; transform: translate3d(-10px,15px,0) rotate(-15deg); }
+}
+
+@utility float-slow {
+  animation: floatSlow 8s ease-in-out infinite;
+}
+
+@keyframes floatSlow {
+  0%,100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-18px) rotate(3deg); }
+}
+
+@utility text-gradient {
+  background: linear-gradient(120deg, oklch(0.66 0.19 42) 0%, oklch(0.55 0.24 15) 45%, oklch(0.58 0.18 285) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
