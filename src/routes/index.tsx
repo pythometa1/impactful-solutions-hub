@@ -391,10 +391,12 @@ function Home() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
             </Link>
             <a
-              href="mailto:hello@jahiratbazi.com"
+              href="https://wa.me/918605605686?text=Hi%20Jahiratbazi!%20I%20want%20to%20enquire%20about%20your%20services."
+              target="_blank"
+              rel="noreferrer"
               className="inline-flex items-center gap-2 rounded-full border border-paper/30 px-6 py-4 text-sm font-medium hover:border-paper"
             >
-              hello@jahiratbazi.com
+              WhatsApp +91 8605605686
             </a>
           </div>
         </div>
