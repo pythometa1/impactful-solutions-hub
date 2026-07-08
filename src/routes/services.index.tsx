@@ -219,7 +219,7 @@ function ServicesPage() {
                         </li>
                       ))}
                     </ul>
-                  </div>
+
 
                     <div className="mt-6 flex items-center justify-between border-t border-border/60 pt-4">
                       <span className="text-xs font-medium text-foreground/60 transition-colors group-hover:text-foreground">
