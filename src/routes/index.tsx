@@ -6,6 +6,7 @@ import { services } from "@/data/services";
 import { reels } from "@/data/reels";
 import { testimonials } from "@/data/testimonials";
 import { groupImage, groupGradient } from "@/data/serviceImages";
+import { serviceImage } from "@/data/serviceCardImages";
 import { Marquee } from "@/components/site/Marquee";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { PortfolioGallery } from "@/components/site/PortfolioGallery";
