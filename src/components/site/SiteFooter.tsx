@@ -25,25 +25,42 @@ export function SiteFooter() {
 
           <FooterCol title="Services">
             {services.slice(0, 8).map((s) => (
-              <FooterLink key={s.slug} to="/services/$slug" params={{ slug: s.slug }}>
-                {s.title}
-              </FooterLink>
+              <li key={s.slug}>
+                <Link
+                  to="/services/$slug"
+                  params={{ slug: s.slug }}
+                  className="group inline-flex text-sm text-foreground/80 transition-colors hover:text-primary"
+                >
+                  <span className="border-b border-transparent group-hover:border-primary">
+                    {s.title}
+                  </span>
+                </Link>
+              </li>
             ))}
-            <FooterLink to="/services">View all →</FooterLink>
+            <li>
+              <Link
+                to="/services"
+                className="group inline-flex text-sm text-foreground/80 transition-colors hover:text-primary"
+              >
+                <span className="border-b border-transparent group-hover:border-primary">
+                  View all →
+                </span>
+              </Link>
+            </li>
           </FooterCol>
 
           <FooterCol title="Company">
-            <FooterLink to="/about">About</FooterLink>
-            <FooterLink to="/work">Work</FooterLink>
-            <FooterLink to="/reels">Reels</FooterLink>
-            <FooterLink to="/contact">Contact</FooterLink>
+            <SimpleLink to="/about">About</SimpleLink>
+            <SimpleLink to="/work">Work</SimpleLink>
+            <SimpleLink to="/reels">Reels</SimpleLink>
+            <SimpleLink to="/contact">Contact</SimpleLink>
           </FooterCol>
 
           <FooterCol title="Elsewhere">
             <FooterExt href="https://www.instagram.com/">Instagram</FooterExt>
             <FooterExt href="https://www.linkedin.com/">LinkedIn</FooterExt>
             <FooterExt href="mailto:hello@jahiratbazi.com">hello@jahiratbazi.com</FooterExt>
-            <span className="block text-sm text-muted-foreground">Pune, India</span>
+            <li className="text-sm text-muted-foreground">Pune, India</li>
           </FooterCol>
         </div>
 
@@ -67,22 +84,17 @@ function FooterCol({ title, children }: { title: string; children: React.ReactNo
   );
 }
 
-function FooterLink({
+function SimpleLink({
   to,
-  params,
   children,
 }: {
-  to: string;
-  params?: Record<string, string>;
+  to: "/about" | "/work" | "/reels" | "/contact" | "/services";
   children: React.ReactNode;
 }) {
   return (
     <li>
       <Link
-        // @ts-expect-error link params typing accepts dynamic strings
         to={to}
-        // @ts-expect-error typed params
-        params={params}
         className="group inline-flex text-sm text-foreground/80 transition-colors hover:text-primary"
       >
         <span className="border-b border-transparent group-hover:border-primary">
