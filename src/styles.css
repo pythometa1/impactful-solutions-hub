@@ -40,7 +40,10 @@
   --color-accent-violet: var(--accent-violet);
   --color-gold: var(--gold);
   --color-gold-foreground: var(--gold-foreground);
+  --color-whatsapp: var(--whatsapp);
+  --color-whatsapp-foreground: var(--whatsapp-foreground);
 }
+
 
 :root {
   --radius: 0.75rem;
