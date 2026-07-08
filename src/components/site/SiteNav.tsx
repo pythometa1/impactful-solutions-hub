@@ -57,13 +57,13 @@ export function SiteNav() {
               : "border-transparent"
           }`}
         >
-          <LogoMark className="h-8 w-8 shrink-0 transition-transform duration-500 group-hover:rotate-[8deg] md:h-9 md:w-9" />
+          <LogoMark className="h-11 w-11 shrink-0 transition-transform duration-500 group-hover:rotate-[8deg] md:h-12 md:w-12" />
           <div className="flex min-w-0 flex-col leading-none">
-            <span className="truncate font-display text-[15px] font-semibold tracking-tight md:text-[17px]">
-              Jahirat<span className="text-primary">Bazi</span>
+            <span className="truncate font-display text-[20px] font-bold tracking-tight md:text-[24px]">
+              Jahirat<span className="text-gradient">Bazi</span>
             </span>
-            <span className="mt-0.5 hidden text-[9px] uppercase tracking-[0.22em] text-muted-foreground sm:block">
-              Digital · Since 2019
+            <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground sm:block">
+              Digital Marketing · Since 2019
             </span>
           </div>
         </Link>
@@ -82,9 +82,9 @@ export function SiteNav() {
               <Link
                 key={l.to}
                 to={l.to}
-                className={`relative rounded-full px-4 py-2 text-sm transition-all ${
+                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-all ${
                   active
-                    ? "bg-foreground text-background"
+                    ? "bg-gold text-gold-foreground shadow-[0_6px_20px_-8px_color-mix(in_oklab,var(--gold)_80%,transparent)]"
                     : "text-foreground/75 hover:bg-cream hover:text-foreground"
                 }`}
               >
@@ -152,9 +152,9 @@ export function SiteNav() {
                   key={l.to}
                   to={l.to}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center justify-between rounded-2xl px-4 py-3 text-base transition-colors ${
+                  className={`flex items-center justify-between rounded-2xl px-4 py-3 text-base font-medium transition-colors ${
                     active
-                      ? "bg-foreground text-background"
+                      ? "bg-gold text-gold-foreground"
                       : "text-foreground/85 hover:bg-cream"
                   }`}
                 >
