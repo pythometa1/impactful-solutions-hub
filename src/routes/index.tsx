@@ -206,9 +206,9 @@ function Home() {
                     alt=""
                     aria-hidden
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-md transition-all duration-500 group-hover:opacity-80 group-hover:blur-sm"
+                    className="absolute inset-0 h-full w-full scale-105 object-cover opacity-90 blur-[2px] transition-all duration-500 group-hover:opacity-100 group-hover:blur-0"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/60 to-background/85" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/55 to-background/20" />
                   <div
                     className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-70 blur-2xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-90"
                     style={{ background: grad }}
