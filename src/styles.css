@@ -38,6 +38,8 @@
   --color-cream: var(--cream);
   --color-paper: var(--paper);
   --color-accent-violet: var(--accent-violet);
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
 }
 
 :root {
