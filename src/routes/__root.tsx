@@ -129,7 +129,7 @@ function RootComponent() {
     <QueryClientProvider client={queryClient}>
       <div className="relative min-h-screen bg-background text-foreground">
         <SiteNav />
-        <main className="pt-24 pb-16 md:pb-0">
+        <main className="pt-24 pb-28 md:pb-0">
           <Outlet />
         </main>
         <SiteFooter />
@@ -138,4 +138,5 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
+
 
