@@ -6,7 +6,6 @@ import { services } from "@/data/services";
 import { reels } from "@/data/reels";
 import { testimonials } from "@/data/testimonials";
 import { groupImage, groupGradient } from "@/data/serviceImages";
-import { serviceImage } from "@/data/serviceCardImages";
 import { Marquee } from "@/components/site/Marquee";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { PortfolioGallery } from "@/components/site/PortfolioGallery";
@@ -192,7 +191,7 @@ function Home() {
           <div className="mt-12 grid gap-4 md:grid-cols-6">
             {featured.map((s, i) => {
               const grad = groupGradient[s.group];
-              const img = serviceImage[s.slug] ?? groupImage[s.group];
+              const img = groupImage[s.group];
               const span = i === 0 ? "md:col-span-3" : i === 3 ? "md:col-span-3" : "md:col-span-2";
               return (
                 <Link
@@ -206,14 +205,12 @@ function Home() {
                     alt=""
                     aria-hidden
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full scale-105 object-cover opacity-90 blur-[2px] transition-all duration-500 group-hover:opacity-100 group-hover:blur-0"
+                    className="absolute inset-0 h-full w-full object-cover opacity-0 transition-opacity duration-500 group-hover:opacity-25"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-background/95 via-background/55 to-background/20" />
                   <div
                     className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-70 blur-2xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-90"
                     style={{ background: grad }}
                   />
-
                   <div className="relative flex items-center justify-between text-[11px] uppercase tracking-[0.2em] text-muted-foreground">
                     <span
                       className="rounded-full px-2.5 py-1 text-white"
