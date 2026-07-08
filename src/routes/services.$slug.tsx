@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
-import { services } from "@/data/services";
+import { services, type Service } from "@/data/services";
+import { groupImage, groupGradient } from "@/data/serviceImages";
 
 export const Route = createFileRoute("/services/$slug")({
   loader: ({ params }) => {
@@ -46,14 +47,17 @@ export const Route = createFileRoute("/services/$slug")({
 });
 
 function ServiceDetail() {
-  const { service } = Route.useLoaderData();
+  const { service } = Route.useLoaderData() as { service: Service };
   const idx = services.findIndex((s) => s.slug === service.slug);
   const next = services[(idx + 1) % services.length];
+  const img = groupImage[service.group];
+  const grad = groupGradient[service.group];
 
   return (
     <div>
-      <section className="relative">
-        <div className="pointer-events-none absolute -top-32 right-0 h-96 w-96 glow-orange opacity-60" />
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -top-32 -right-20 h-[500px] w-[500px] glow-orange opacity-70" />
+        <div className="pointer-events-none absolute top-40 -left-20 h-96 w-96 glow-violet opacity-50" />
         <div className="mx-auto max-w-[1440px] px-6 py-16 md:px-10 md:py-24">
           <Link
             to="/services"
@@ -62,8 +66,12 @@ function ServiceDetail() {
             ← All services
           </Link>
           <div className="mt-6 grid gap-10 md:grid-cols-[1.4fr_1fr]">
-            <div>
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1 text-[11px] uppercase tracking-[0.24em]">
+            <div className="fade-up">
+              <div
+                className="mb-4 inline-flex items-center gap-2 rounded-full px-3 py-1 text-[11px] font-medium uppercase tracking-[0.24em] text-white"
+                style={{ background: grad }}
+              >
+                <span className="h-1.5 w-1.5 rounded-full bg-white" />
                 {service.group}
               </div>
               <h1 className="font-display text-5xl leading-[0.98] tracking-tight md:text-7xl">
@@ -75,7 +83,8 @@ function ServiceDetail() {
               <div className="mt-8 flex flex-wrap gap-3">
                 <Link
                   to="/contact"
-                  className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm text-background transition-transform hover:-translate-y-0.5"
+                  className="group inline-flex items-center gap-2 rounded-full px-6 py-3.5 text-sm font-medium text-white transition-transform hover:-translate-y-0.5"
+                  style={{ background: grad }}
                 >
                   Brief us
                   <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
@@ -88,9 +97,20 @@ function ServiceDetail() {
                 </Link>
               </div>
             </div>
-            <blockquote className="rounded-3xl border border-border bg-cream p-8 font-display text-2xl leading-snug md:text-3xl">
-              “{service.short}”
-            </blockquote>
+            <div className="relative">
+              <div
+                className="absolute -inset-4 -z-10 blob opacity-60"
+                style={{ background: grad }}
+              />
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl border border-border shadow-2xl grain">
+                <img
+                  src={img}
+                  alt={`${service.title} visual`}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -109,9 +129,12 @@ function ServiceDetail() {
             {service.deliverables.map((d: string) => (
               <li
                 key={d}
-                className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5"
+                className="group flex items-start gap-3 rounded-2xl border border-border bg-card p-5 transition-all hover:-translate-y-1 hover:border-foreground/30"
               >
-                <span className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full bg-primary text-primary-foreground">
+                <span
+                  className="mt-1 grid h-6 w-6 shrink-0 place-items-center rounded-full text-white"
+                  style={{ background: grad }}
+                >
                   <Check className="h-3.5 w-3.5" />
                 </span>
                 <span className="text-sm">{d}</span>
