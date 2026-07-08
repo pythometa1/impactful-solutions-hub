@@ -106,7 +106,7 @@ function ServiceDetail() {
             </h2>
           </div>
           <ul className="grid gap-4 md:grid-cols-2">
-            {service.deliverables.map((d) => (
+            {service.deliverables.map((d: string) => (
               <li
                 key={d}
                 className="flex items-start gap-3 rounded-2xl border border-border bg-card p-5"
@@ -128,7 +128,7 @@ function ServiceDetail() {
             Things founders usually ask.
           </h2>
           <div className="mt-8 divide-y divide-border rounded-3xl border border-border bg-background">
-            {service.faqs.map((f) => (
+            {service.faqs.map((f: { q: string; a: string }) => (
               <details key={f.q} className="group p-6">
                 <summary className="flex cursor-pointer list-none items-center justify-between font-display text-xl">
                   {f.q}
