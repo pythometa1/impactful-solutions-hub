@@ -3,14 +3,14 @@ import { useEffect, useState } from "react";
 import { Menu, X, ArrowUpRight } from "lucide-react";
 import { LogoMark } from "./Logo";
 
-const links = [
+const links: ReadonlyArray<{ to: string; label: string; exact?: boolean }> = [
   { to: "/", label: "Home", exact: true },
   { to: "/services", label: "Services" },
   { to: "/work", label: "Work" },
   { to: "/reels", label: "Reels" },
   { to: "/about", label: "About" },
   { to: "/contact", label: "Contact" },
-] as const;
+];
 
 export function SiteNav() {
   const [scrolled, setScrolled] = useState(false);
