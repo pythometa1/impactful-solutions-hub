@@ -39,7 +39,7 @@ function ContactPage() {
         "company",
       )}\nService: ${service}\nBudget: ${data.get("budget")}\n\n${data.get("brief")}`,
     );
-    window.location.href = `mailto:hello@jahiratbazi.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:info@jahiratbazi.com?subject=${subject}&body=${body}`;
   };
 
   return (
