@@ -133,6 +133,7 @@ function RootComponent() {
           <Outlet />
         </main>
         <SiteFooter />
+        <MobileActionBar />
       </div>
     </QueryClientProvider>
   );
