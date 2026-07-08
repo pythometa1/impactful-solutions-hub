@@ -57,13 +57,13 @@ export function SiteNav() {
               : "border-transparent"
           }`}
         >
-          <LogoMark className="h-8 w-8 shrink-0 transition-transform duration-500 group-hover:rotate-[8deg] md:h-9 md:w-9" />
+          <LogoMark className="h-11 w-11 shrink-0 transition-transform duration-500 group-hover:rotate-[8deg] md:h-12 md:w-12" />
           <div className="flex min-w-0 flex-col leading-none">
-            <span className="truncate font-display text-[15px] font-semibold tracking-tight md:text-[17px]">
-              Jahirat<span className="text-primary">Bazi</span>
+            <span className="truncate font-display text-[20px] font-bold tracking-tight md:text-[24px]">
+              Jahirat<span className="text-gradient">Bazi</span>
             </span>
-            <span className="mt-0.5 hidden text-[9px] uppercase tracking-[0.22em] text-muted-foreground sm:block">
-              Digital · Since 2019
+            <span className="mt-1 hidden text-[10px] font-medium uppercase tracking-[0.28em] text-muted-foreground sm:block">
+              Digital Marketing · Since 2019
             </span>
           </div>
         </Link>
