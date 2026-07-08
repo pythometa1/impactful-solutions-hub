@@ -82,9 +82,9 @@ export function SiteNav() {
               <Link
                 key={l.to}
                 to={l.to}
-                className={`relative rounded-full px-4 py-2 text-sm transition-all ${
+                className={`relative rounded-full px-4 py-2 text-sm font-medium transition-all ${
                   active
-                    ? "bg-foreground text-background"
+                    ? "bg-gold text-gold-foreground shadow-[0_6px_20px_-8px_color-mix(in_oklab,var(--gold)_80%,transparent)]"
                     : "text-foreground/75 hover:bg-cream hover:text-foreground"
                 }`}
               >
