@@ -6,6 +6,7 @@ import { services } from "@/data/services";
 import { reels } from "@/data/reels";
 import { testimonials } from "@/data/testimonials";
 import { groupImage, groupGradient } from "@/data/serviceImages";
+import { serviceImage } from "@/data/serviceCardImages";
 import { Marquee } from "@/components/site/Marquee";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { PortfolioGallery } from "@/components/site/PortfolioGallery";
@@ -191,7 +192,7 @@ function Home() {
           <div className="mt-12 grid gap-4 md:grid-cols-6">
             {featured.map((s, i) => {
               const grad = groupGradient[s.group];
-              const img = groupImage[s.group];
+              const img = serviceImage[s.slug] ?? groupImage[s.group];
               const span = i === 0 ? "md:col-span-3" : i === 3 ? "md:col-span-3" : "md:col-span-2";
               return (
                 <Link
@@ -205,9 +206,9 @@ function Home() {
                     alt=""
                     aria-hidden
                     loading="lazy"
-                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-30 blur-xl transition-all duration-500 group-hover:opacity-50 group-hover:blur-md"
+                    className="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-md transition-all duration-500 group-hover:opacity-80 group-hover:blur-sm"
                   />
-                  <div className="absolute inset-0 bg-gradient-to-br from-background/85 via-background/70 to-background/85" />
+                  <div className="absolute inset-0 bg-gradient-to-br from-background/80 via-background/60 to-background/85" />
                   <div
                     className="pointer-events-none absolute -right-16 -top-16 h-40 w-40 rounded-full opacity-70 blur-2xl transition-all duration-500 group-hover:scale-125 group-hover:opacity-90"
                     style={{ background: grad }}
