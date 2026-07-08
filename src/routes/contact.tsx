@@ -39,7 +39,7 @@ function ContactPage() {
         "company",
       )}\nService: ${service}\nBudget: ${data.get("budget")}\n\n${data.get("brief")}`,
     );
-    window.location.href = `mailto:hello@jahiratbazi.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:info@jahiratbazi.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -124,29 +124,34 @@ function ContactPage() {
 
         <aside className="flex flex-col gap-4">
           <InfoCard
-            icon={<Mail className="h-4 w-4" />}
-            label="Email"
-            value="hello@jahiratbazi.com"
-            href="mailto:hello@jahiratbazi.com"
+            icon={<Phone className="h-4 w-4" />}
+            label="Call us"
+            value="+91 8605605686"
+            href="tel:+918605605686"
           />
           <InfoCard
-            icon={<Phone className="h-4 w-4" />}
-            label="Phone"
-            value="+91 98220 00000"
-            href="tel:+919822000000"
+            icon={<Mail className="h-4 w-4" />}
+            label="WhatsApp"
+            value="+91 8605605686"
+            href="https://wa.me/918605605686?text=Hi%20Jahiratbazi!%20I%20want%20to%20enquire%20about%20your%20services."
+          />
+          <InfoCard
+            icon={<Mail className="h-4 w-4" />}
+            label="Email"
+            value="info@jahiratbazi.com"
+            href="mailto:info@jahiratbazi.com"
           />
           <InfoCard
             icon={<MapPin className="h-4 w-4" />}
             label="Studio"
-            value="Baner, Pune 411045, India"
+            value="Pune, Maharashtra, India"
           />
           <div className="rounded-3xl border border-border bg-cream p-6">
             <p className="font-display text-2xl leading-tight">
-              Now booking Q3 retainers — 3 slots open.
+              We typically respond within 2 hours.
             </p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Typical response time is under 24 hours. If it's urgent, ping us on
-              Instagram DM.
+              No spam, ever. For urgent briefs, WhatsApp us on +91 8605605686.
             </p>
           </div>
         </aside>
