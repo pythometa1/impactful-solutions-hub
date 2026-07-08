@@ -1,6 +1,7 @@
 import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
-import { Menu, X } from "lucide-react";
+import { Menu, X, ArrowUpRight } from "lucide-react";
+import { LogoMark } from "./Logo";
 
 const links = [
   { to: "/", label: "Home" },
@@ -23,47 +24,70 @@ export function SiteNav() {
   }, []);
 
   return (
-    <header
-      className={`fixed inset-x-0 top-0 z-50 transition-all duration-500 ${
-        scrolled
-          ? "bg-background/85 backdrop-blur-md border-b border-border"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-6 py-4 md:px-10">
-        <Link to="/" className="flex items-baseline gap-2">
-          <span className="font-display text-xl font-semibold tracking-tight">
-            Jahirat<span className="text-primary">.</span>Bazi
-          </span>
-          <span className="hidden text-[10px] uppercase tracking-[0.2em] text-muted-foreground md:inline">
-            est. Pune
-          </span>
+    <header className="fixed inset-x-0 top-0 z-50">
+      <div
+        className={`mx-auto flex max-w-[1400px] items-center justify-between gap-4 px-4 transition-all duration-500 md:px-6 ${
+          scrolled ? "py-2.5" : "py-4"
+        }`}
+      >
+        <Link
+          to="/"
+          className={`group flex items-center gap-2.5 rounded-full border pl-1.5 pr-4 py-1.5 transition-all duration-500 ${
+            scrolled
+              ? "border-border bg-background/80 backdrop-blur-xl shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)]"
+              : "border-transparent"
+          }`}
+        >
+          <LogoMark className="h-9 w-9 transition-transform duration-500 group-hover:rotate-[8deg]" />
+          <div className="flex flex-col leading-none">
+            <span className="font-display text-[17px] font-semibold tracking-tight">
+              Jahirat<span className="text-primary">Bazi</span>
+            </span>
+            <span className="mt-0.5 text-[9px] uppercase tracking-[0.22em] text-muted-foreground">
+              Digital · Since 2019
+            </span>
+          </div>
         </Link>
 
-        <nav className="hidden items-center gap-8 md:flex">
+        <nav
+          className={`hidden items-center gap-1 rounded-full border p-1.5 backdrop-blur-xl transition-all duration-500 md:flex ${
+            scrolled
+              ? "border-border bg-background/80 shadow-[0_8px_30px_-12px_rgba(0,0,0,0.15)]"
+              : "border-border/60 bg-background/50"
+          }`}
+        >
           {links.slice(1).map((l) => (
             <Link
               key={l.to}
               to={l.to}
-              className="group relative text-sm text-foreground/80 transition-colors hover:text-foreground"
-              activeProps={{ className: "text-foreground" }}
+              className="rounded-full px-4 py-2 text-sm text-foreground/75 transition-all hover:bg-cream hover:text-foreground"
+              activeProps={{
+                className:
+                  "rounded-full px-4 py-2 text-sm bg-foreground text-background",
+              }}
             >
               {l.label}
-              <span className="absolute -bottom-1 left-0 h-px w-0 bg-primary transition-all duration-300 group-hover:w-full" />
             </Link>
           ))}
         </nav>
 
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <Link
             to="/contact"
-            className="hidden rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition-transform hover:-translate-y-0.5 md:inline-flex"
+            className={`group hidden items-center gap-2 overflow-hidden rounded-full px-5 py-2.5 text-sm font-medium text-primary-foreground md:inline-flex ${
+              scrolled ? "shadow-[0_8px_30px_-8px_color-mix(in_oklab,var(--primary)_60%,transparent)]" : ""
+            }`}
+            style={{
+              background:
+                "linear-gradient(135deg, oklch(0.70 0.19 42), oklch(0.62 0.20 20))",
+            }}
           >
-            Start a project
+            <span>Start a project</span>
+            <ArrowUpRight className="h-4 w-4 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
           <button
             aria-label="Toggle menu"
-            className="rounded-full border border-border p-2 md:hidden"
+            className="rounded-full border border-border bg-background/80 p-2.5 backdrop-blur-xl md:hidden"
             onClick={() => setOpen((s) => !s)}
           >
             {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
@@ -73,7 +97,7 @@ export function SiteNav() {
 
       {open && (
         <div className="md:hidden">
-          <div className="mx-6 mb-4 rounded-2xl border border-border bg-card p-4">
+          <div className="mx-4 mb-4 rounded-3xl border border-border bg-background/95 p-4 shadow-2xl backdrop-blur-xl">
             {links.map((l) => (
               <Link
                 key={l.to}
