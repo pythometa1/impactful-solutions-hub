@@ -152,9 +152,9 @@ export function SiteNav() {
                   key={l.to}
                   to={l.to}
                   onClick={() => setOpen(false)}
-                  className={`flex items-center justify-between rounded-2xl px-4 py-3 text-base transition-colors ${
+                  className={`flex items-center justify-between rounded-2xl px-4 py-3 text-base font-medium transition-colors ${
                     active
-                      ? "bg-foreground text-background"
+                      ? "bg-gold text-gold-foreground"
                       : "text-foreground/85 hover:bg-cream"
                   }`}
                 >
