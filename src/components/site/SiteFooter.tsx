@@ -57,10 +57,11 @@ export function SiteFooter() {
           </FooterCol>
 
           <FooterCol title="Elsewhere">
+            <FooterExt href="https://wa.me/918605605686?text=Hi%20Jahiratbazi!%20I%20want%20to%20enquire%20about%20your%20services.">WhatsApp +91 8605605686</FooterExt>
+            <FooterExt href="tel:+918605605686">Call +91 8605605686</FooterExt>
+            <FooterExt href="mailto:info@jahiratbazi.com">info@jahiratbazi.com</FooterExt>
             <FooterExt href="https://www.instagram.com/">Instagram</FooterExt>
-            <FooterExt href="https://www.linkedin.com/">LinkedIn</FooterExt>
-            <FooterExt href="mailto:hello@jahiratbazi.com">hello@jahiratbazi.com</FooterExt>
-            <li className="text-sm text-muted-foreground">Pune, India</li>
+            <li className="text-sm text-muted-foreground">Pune, Maharashtra, India</li>
           </FooterCol>
         </div>
 
