@@ -5,6 +5,7 @@ import hero from "@/assets/hero-collage.jpg";
 import { services } from "@/data/services";
 import { reels } from "@/data/reels";
 import { testimonials } from "@/data/testimonials";
+import { groupImage, groupGradient } from "@/data/serviceImages";
 import { Marquee } from "@/components/site/Marquee";
 import { SectionHeading } from "@/components/site/SectionHeading";
 import { PortfolioGallery } from "@/components/site/PortfolioGallery";
@@ -41,34 +42,43 @@ function Home() {
   return (
     <div className="overflow-x-clip">
       {/* HERO */}
-      <section className="relative">
-        <div className="pointer-events-none absolute -top-40 right-0 h-[520px] w-[520px] glow-orange" />
-        <div className="mx-auto grid max-w-[1440px] gap-10 px-6 py-16 md:grid-cols-[1.15fr_1fr] md:gap-14 md:px-10 md:py-24">
-          <div className="fade-up">
-            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-card px-3 py-1.5 text-xs text-muted-foreground">
-              <Sparkles className="h-3.5 w-3.5 text-primary" />
+      <section className="relative overflow-hidden">
+        <div className="pointer-events-none absolute -top-40 -right-20 h-[560px] w-[560px] glow-orange float-slow" />
+        <div className="pointer-events-none absolute top-40 -left-32 h-[420px] w-[420px] glow-violet float-slow" style={{ animationDelay: "-3s" }} />
+        <div className="pointer-events-none absolute right-1/3 top-8 hidden h-24 w-24 blob md:block" style={{ background: "linear-gradient(135deg,#FF7A2E,#FF3D68)" }} />
+        <div className="pointer-events-none absolute bottom-10 left-8 hidden h-20 w-20 blob md:block" style={{ background: "linear-gradient(135deg,#8A7CFF,#4FB6E6)", animationDelay: "-6s" }} />
+
+        <div className="mx-auto grid max-w-[1440px] gap-10 px-6 pt-24 pb-16 md:grid-cols-[1.15fr_1fr] md:gap-14 md:px-10 md:pt-32 md:pb-24">
+          <div className="fade-up relative z-10">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-background/70 backdrop-blur-md px-3 py-1.5 text-xs text-muted-foreground shadow-sm">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-primary opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-primary" />
+              </span>
               24/7 dedicated support · Pune, India
             </div>
-            <h1 className="font-display text-[13vw] leading-[0.9] tracking-[-0.03em] md:text-[6.5rem]">
-              Marketing that <em className="text-primary">earns</em>
+            <h1 className="font-display text-[13vw] leading-[0.9] tracking-[-0.03em] md:text-[6.8rem]">
+              Marketing that <em className="text-gradient not-italic font-normal italic">earns</em>
               <br />
               attention.
             </h1>
             <p className="mt-6 max-w-lg text-lg leading-relaxed text-muted-foreground">
               Strategy, creative, SEO, performance and reels — under one roof.
-              We build systems that grow with the numbers you actually put in a P&L.
+              We build systems that grow the numbers you actually put in a P&L.
             </p>
             <div className="mt-8 flex flex-wrap items-center gap-3">
               <Link
                 to="/contact"
-                className="group inline-flex items-center gap-2 rounded-full bg-foreground px-6 py-3.5 text-sm font-medium text-background transition-transform hover:-translate-y-0.5"
+                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-full px-6 py-3.5 text-sm font-medium text-white shadow-lg shadow-primary/30 transition-transform hover:-translate-y-0.5"
+                style={{ background: "linear-gradient(135deg, oklch(0.70 0.19 42), oklch(0.58 0.24 15) 60%, oklch(0.58 0.18 285))" }}
               >
+                <Sparkles className="h-4 w-4" />
                 Start a project
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" />
               </Link>
               <Link
                 to="/work"
-                className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 text-sm font-medium hover:border-foreground/40"
+                className="inline-flex items-center gap-2 rounded-full border border-border bg-background/60 backdrop-blur px-6 py-3.5 text-sm font-medium hover:border-foreground/40"
               >
                 See our work
               </Link>
@@ -85,12 +95,13 @@ function Home() {
           </div>
 
           <div className="relative">
-            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-cream grain">
+            <div className="absolute -inset-6 -z-10 blob opacity-70" style={{ background: "linear-gradient(135deg,#FF7A2E,#FF3D68,#8A7CFF)" }} />
+            <div className="relative aspect-[4/5] w-full overflow-hidden rounded-3xl bg-cream grain shadow-2xl">
               <img
                 src={hero}
                 alt="Editorial marketing collage"
-                width={1600}
-                height={1200}
+                width={1408}
+                height={1712}
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
@@ -102,7 +113,7 @@ function Home() {
                 Q3 retainers open — 3 slots left.
               </p>
             </div>
-            <div className="absolute -right-4 top-6 hidden rotate-3 rounded-2xl border border-border bg-primary px-4 py-3 text-primary-foreground shadow-xl md:block">
+            <div className="absolute -right-4 top-6 hidden rotate-3 rounded-2xl px-4 py-3 text-white shadow-xl md:block" style={{ background: "linear-gradient(135deg,#FF5B2E,#C24BFF)" }}>
               <p className="font-display text-lg italic">Since 2019.</p>
             </div>
           </div>
