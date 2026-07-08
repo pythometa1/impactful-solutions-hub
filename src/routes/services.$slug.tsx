@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowRight, Check } from "lucide-react";
-import { services } from "@/data/services";
+import { services, type Service } from "@/data/services";
 import { groupImage, groupGradient } from "@/data/serviceImages";
 
 export const Route = createFileRoute("/services/$slug")({
@@ -47,7 +47,7 @@ export const Route = createFileRoute("/services/$slug")({
 });
 
 function ServiceDetail() {
-  const { service } = Route.useLoaderData();
+  const { service } = Route.useLoaderData() as { service: Service };
   const idx = services.findIndex((s) => s.slug === service.slug);
   const next = services[(idx + 1) % services.length];
   const img = groupImage[service.group];
