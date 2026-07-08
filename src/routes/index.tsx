@@ -48,7 +48,7 @@ function Home() {
         <div className="pointer-events-none absolute right-1/3 top-8 hidden h-24 w-24 blob md:block" style={{ background: "linear-gradient(135deg,#FF7A2E,#FF3D68)" }} />
         <div className="pointer-events-none absolute bottom-10 left-8 hidden h-20 w-20 blob md:block" style={{ background: "linear-gradient(135deg,#8A7CFF,#4FB6E6)", animationDelay: "-6s" }} />
 
-        <div className="mx-auto grid max-w-[1440px] gap-10 px-6 pt-24 pb-16 md:grid-cols-[1.15fr_1fr] md:gap-14 md:px-10 md:pt-32 md:pb-24">
+        <div className="mx-auto grid max-w-[1440px] gap-10 px-6 pt-8 pb-16 md:grid-cols-[1.15fr_1fr] md:gap-14 md:px-10 md:pt-16 md:pb-24">
           <div className="fade-up relative z-10">
             <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-border bg-background/70 backdrop-blur-md px-3 py-1.5 text-xs text-muted-foreground shadow-sm">
               <span className="relative flex h-2 w-2">
