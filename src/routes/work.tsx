@@ -5,13 +5,13 @@ import { PortfolioGallery } from "@/components/site/PortfolioGallery";
 export const Route = createFileRoute("/work")({
   head: () => ({
     meta: [
-      { title: "Work — Jahirat Bazi" },
+      { title: "Work — JahiratBazi" },
       {
         name: "description",
         content:
           "Our portfolio of impactful digital marketing solutions across creative design, websites, reels, SEO and performance marketing.",
       },
-      { property: "og:title", content: "Work — Jahirat Bazi" },
+      { property: "og:title", content: "Work — JahiratBazi" },
       {
         property: "og:description",
         content:
@@ -35,7 +35,7 @@ function WorkPage() {
               <em className="text-primary">measurable</em> results.
             </>
           }
-          intro="At Jahirat Bazi, we believe great marketing is about driving measurable results while building lasting connections. Our portfolio spans business development strategies and social media campaigns to digital marketing solutions and creative design — each project reflects our commitment to innovation, creativity and ROI-driven execution. Explore some of our recent work below."
+          intro="At JahiratBazi, we believe great marketing is about driving measurable results while building lasting connections. Our portfolio spans business development strategies and social media campaigns to digital marketing solutions and creative design — each project reflects our commitment to innovation, creativity and ROI-driven execution. Explore some of our recent work below."
         />
       </section>
 

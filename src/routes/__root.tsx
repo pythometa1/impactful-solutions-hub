@@ -78,16 +78,16 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Jahirat Bazi — Digital marketing that earns attention" },
+      { title: "JahiratBazi — Digital marketing that earns attention" },
       {
         name: "description",
         content:
           "Full-service digital marketing agency in Pune. Strategy, creative, SEO, performance marketing, web and reels — under one roof.",
       },
-      { name: "author", content: "Jahirat Bazi" },
+      { name: "author", content: "JahiratBazi" },
       {
         property: "og:title",
-        content: "Jahirat Bazi — Digital marketing that earns attention",
+        content: "JahiratBazi — Digital marketing that earns attention",
       },
       {
         property: "og:description",

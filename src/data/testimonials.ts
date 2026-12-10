@@ -7,7 +7,7 @@ export type Testimonial = {
 export const testimonials: Testimonial[] = [
   {
     quote:
-      "Jahirat Bazi rebuilt our funnel end-to-end in a quarter. We tripled paid ROAS and finally have a content system we don't dread.",
+      "JahiratBazi rebuilt our funnel end-to-end in a quarter. We tripled paid ROAS and finally have a content system we don't dread.",
     author: "Ananya Rao",
     role: "Founder, Aureal Skin",
   },

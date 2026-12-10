@@ -21,13 +21,13 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 export const Route = createFileRoute("/services/")({
   head: () => ({
     meta: [
-      { title: "Services — Jahirat Bazi" },
+      { title: "Services — JahiratBazi" },
       {
         name: "description",
         content:
           "Sixteen digital marketing services under one roof: strategy, SEO, performance, creative, web, video, PR, influencer and more.",
       },
-      { property: "og:title", content: "Services — Jahirat Bazi" },
+      { property: "og:title", content: "Services — JahiratBazi" },
       {
         property: "og:description",
         content:
@@ -104,7 +104,7 @@ function ServicesPage() {
                 <em className="text-gradient">elevate</em> your brand.
               </>
             }
-            intro="At Jahirat Bazi, we deliver strategic digital marketing solutions tailored to help small, medium and large businesses build a stronger online presence, attract the right audience and achieve sustainable growth."
+            intro="At JahiratBazi, we deliver strategic digital marketing solutions tailored to help small, medium and large businesses build a stronger online presence, attract the right audience and achieve sustainable growth."
           />
 
           {/* Stats strip */}

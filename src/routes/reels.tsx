@@ -6,13 +6,13 @@ import { reels } from "@/data/reels";
 export const Route = createFileRoute("/reels")({
   head: () => ({
     meta: [
-      { title: "Reels — Jahirat Bazi" },
+      { title: "Reels — JahiratBazi" },
       {
         name: "description",
         content:
           "A curated gallery of Instagram reels we've produced for brands across food, fashion, fitness, interiors and more.",
       },
-      { property: "og:title", content: "Reels — Jahirat Bazi" },
+      { property: "og:title", content: "Reels — JahiratBazi" },
       {
         property: "og:description",
         content:

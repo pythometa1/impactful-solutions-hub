@@ -59,14 +59,14 @@ export function SiteFooter() {
           <FooterCol title="Elsewhere">
             <FooterExt href="https://wa.me/918605605686?text=Hi%20Jahiratbazi!%20I%20want%20to%20enquire%20about%20your%20services.">WhatsApp +91 8605605686</FooterExt>
             <FooterExt href="tel:+918605605686">Call +91 8605605686</FooterExt>
-            <FooterExt href="mailto:info@jahiratbazi.com">info@jahiratbazi.com</FooterExt>
+            <FooterExt href="mailto:aikahoaikajahirat@gmail.com">aikahoaikajahirat@gmail.com</FooterExt>
             <FooterExt href="https://www.instagram.com/">Instagram</FooterExt>
             <li className="text-sm text-muted-foreground">Pune, Maharashtra, India</li>
           </FooterCol>
         </div>
 
         <div className="mt-16 flex flex-col items-start justify-between gap-4 border-t border-border pt-6 text-xs text-muted-foreground md:flex-row md:items-center">
-          <span>© {new Date().getFullYear()} Jahirat Bazi. All rights reserved.</span>
+          <span>© {new Date().getFullYear()} JahiratBazi. All rights reserved.</span>
           <span className="font-display italic">Marketing that earns attention.</span>
         </div>
       </div>

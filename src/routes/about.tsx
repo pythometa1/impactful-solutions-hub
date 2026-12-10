@@ -4,13 +4,13 @@ import { SectionHeading } from "@/components/site/SectionHeading";
 export const Route = createFileRoute("/about")({
   head: () => ({
     meta: [
-      { title: "About — Jahirat Bazi" },
+      { title: "About — JahiratBazi" },
       {
         name: "description",
         content:
-          "Jahirat Bazi is a digital marketing agency in Pune. We combine strategy, creative and performance under one roof.",
+          "JahiratBazi is a digital marketing agency in Pune. We combine strategy, creative and performance under one roof.",
       },
-      { property: "og:title", content: "About — Jahirat Bazi" },
+      { property: "og:title", content: "About — JahiratBazi" },
       {
         property: "og:description",
         content:
@@ -41,7 +41,7 @@ function AboutPage() {
               that want to <em className="text-primary">compound</em>.
             </>
           }
-          intro="Jahirat Bazi is a full-service digital marketing agency working with founders, category leaders and challenger brands across India. We combine strategy, creative and performance under one roof so the same team designs the plan, ships the work and reports the numbers."
+          intro="JahiratBazi is a full-service digital marketing agency working with founders, category leaders and challenger brands across India. We combine strategy, creative and performance under one roof so the same team designs the plan, ships the work and reports the numbers."
         />
       </section>
 

@@ -30,13 +30,13 @@ export const Route = createFileRoute("/services/$slug")({
     if (!loaderData) {
       return {
         meta: [
-          { title: "Service not found — Jahirat Bazi" },
+          { title: "Service not found — JahiratBazi" },
           { name: "robots", content: "noindex" },
         ],
       };
     }
     const { service } = loaderData;
-    const title = `${service.title} — Jahirat Bazi`;
+    const title = `${service.title} — JahiratBazi`;
     return {
       meta: [
         { title },

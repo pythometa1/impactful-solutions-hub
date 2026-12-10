@@ -8,62 +8,19 @@ export function LogoMark({ className = "h-11 w-11" }: { className?: string }) {
       aria-hidden="true"
     >
       <defs>
-        <linearGradient
-          id="jb-grad"
-          x1="0"
-          y1="0"
-          x2="56"
-          y2="56"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stopColor="#FFB547" />
-          <stop offset="0.45" stopColor="#FF7A2E" />
-          <stop offset="0.85" stopColor="#FF3D68" />
-          <stop offset="1" stopColor="#8A7CFF" />
-        </linearGradient>
-        <linearGradient
-          id="jb-shine"
-          x1="0"
-          y1="0"
-          x2="56"
-          y2="56"
-          gradientUnits="userSpaceOnUse"
-        >
-          <stop offset="0" stopColor="#FFF8EE" stopOpacity="0.4" />
-          <stop offset="1" stopColor="#FFF8EE" stopOpacity="0" />
+        <linearGradient id="jb-gradient" x1="8" y1="6" x2="48" y2="50" gradientUnits="userSpaceOnUse">
+          <stop stopColor="#FFD16A" />
+          <stop offset="0.48" stopColor="#FF7A45" />
+          <stop offset="1" stopColor="#E84A67" />
         </linearGradient>
       </defs>
-
-      {/* Rounded gradient tile */}
-      <rect x="1" y="1" width="54" height="54" rx="16" fill="url(#jb-grad)" />
-      <rect
-        x="1"
-        y="1"
-        width="54"
-        height="54"
-        rx="16"
-        fill="url(#jb-shine)"
-      />
-
-      {/* Digital node dots — signal/broadcast motif */}
-      <circle cx="44" cy="12" r="3" fill="#FFF8EE" />
-      <circle cx="44" cy="12" r="6" fill="none" stroke="#FFF8EE" strokeOpacity="0.45" strokeWidth="1" />
-      <circle cx="44" cy="12" r="9.5" fill="none" stroke="#FFF8EE" strokeOpacity="0.22" strokeWidth="1" />
-
-      {/* J */}
-      <path
-        d="M18 14h4.5v16.5c0 3-2.2 5-5.3 5-2.2 0-3.9-.9-5-2.5l2.9-2.5c.6.8 1.2 1.2 2.1 1.2 1 0 1.7-.7 1.7-1.9V14Z"
-        fill="#FFF8EE"
-      />
-      {/* B */}
-      <path
-        d="M25.5 14h7.6c3.9 0 6.4 2 6.4 5.2 0 2-1.2 3.5-3 4.2 2.4.6 3.9 2.4 3.9 4.8 0 3.4-2.7 5.7-6.8 5.7h-8.1V14Zm4.2 8.4h3c1.6 0 2.5-.8 2.5-2.1 0-1.3-.9-2.1-2.5-2.1h-3v4.2Zm0 8.6h3.4c1.7 0 2.7-.9 2.7-2.3s-1-2.3-2.7-2.3h-3.4v4.6Z"
-        fill="#FFF8EE"
-      />
-
-      {/* Underline signal bar */}
-      <rect x="14" y="41" width="20" height="2" rx="1" fill="#FFF8EE" opacity="0.9" />
-      <rect x="14" y="45" width="12" height="2" rx="1" fill="#FFF8EE" opacity="0.55" />
+      <rect x="2" y="2" width="52" height="52" rx="16" fill="#17130F" />
+      <rect x="2.75" y="2.75" width="50.5" height="50.5" rx="15.25" stroke="url(#jb-gradient)" strokeWidth="1.5" />
+      <path d="M13 18.5C13 15.462 15.462 13 18.5 13H37.5C40.538 13 43 15.462 43 18.5V30C43 33.038 40.538 35.5 37.5 35.5H24L17 41V35.5C14.515 35.5 13 33.985 13 31.5V18.5Z" fill="url(#jb-gradient)" />
+      <path d="M21.5 19.5V29.25C21.5 31.459 19.709 33.25 17.5 33.25" stroke="#17130F" strokeWidth="3.2" strokeLinecap="round" />
+      <path d="M27.5 19.5V29.25C27.5 31.459 29.291 33.25 31.5 33.25H34.5C36.709 33.25 38.5 31.459 38.5 29.25V26.5C38.5 24.291 36.709 22.5 34.5 22.5H30" stroke="#17130F" strokeWidth="3.2" strokeLinecap="round" strokeLinejoin="round" />
+      <circle cx="43" cy="13" r="4.5" fill="#FFF8EE" />
+      <circle cx="43" cy="13" r="2" fill="#FF7A45" />
     </svg>
   );
 }

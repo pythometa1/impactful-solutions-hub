@@ -7,13 +7,13 @@ import { services } from "@/data/services";
 export const Route = createFileRoute("/contact")({
   head: () => ({
     meta: [
-      { title: "Contact — Jahirat Bazi" },
+      { title: "Contact — JahiratBazi" },
       {
         name: "description",
         content:
           "Tell us about your brand. We'll come back within one business day with a plan for a first conversation.",
       },
-      { property: "og:title", content: "Contact — Jahirat Bazi" },
+      { property: "og:title", content: "Contact — JahiratBazi" },
       {
         property: "og:description",
         content:
@@ -39,7 +39,7 @@ function ContactPage() {
         "company",
       )}\nService: ${service}\nBudget: ${data.get("budget")}\n\n${data.get("brief")}`,
     );
-    window.location.href = `mailto:info@jahiratbazi.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:aikahoaikajahirat@gmail.com?subject=${subject}&body=${body}`;
   };
 
   return (
@@ -138,8 +138,8 @@ function ContactPage() {
           <InfoCard
             icon={<Mail className="h-4 w-4" />}
             label="Email"
-            value="info@jahiratbazi.com"
-            href="mailto:info@jahiratbazi.com"
+            value="aikahoaikajahirat@gmail.com"
+            href="mailto:aikahoaikajahirat@gmail.com"
           />
           <InfoCard
             icon={<MapPin className="h-4 w-4" />}
